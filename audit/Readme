@@ -1,0 +1,6 @@
+Mô hình EventBridge Scheduler → Lambda → SNS được sử dụng để tự động kiểm tra bảo mật AWS theo CIS Benchmarks.
+1. EventBridge Scheduler: Kích hoạt Lambda theo lịch đã cấu hình, ví dụ mỗi ngày lúc 15h.
+2. AWS Lambda (boto3): Truy vấn cấu hình thực tế từ RDS và CloudTrail, kiểm tra 3 CIS Controls rồi phân loại PASS/FAIL.
+3. Amazon SNS: Nhận kết quả tổng hợp từ Lambda và gửi thông báo đến email đã đăng ký.
+4. CloudWatch Logs: Lưu nhật ký thực thi, kết quả từng control và các lỗi phát sinh.
+Luồng hoạt động: Đến giờ → EventBridge gọi Lambda → Lambda kiểm tra RDS/CloudTrail → Tổng hợp kết quả → SNS gửi thông báo.
