@@ -4,3 +4,12 @@ Mô hình EventBridge Scheduler → Lambda → SNS được sử dụng để t�
 3. Amazon SNS: Nhận kết quả tổng hợp từ Lambda và gửi thông báo đến email đã đăng ký.
 4. CloudWatch Logs: Lưu nhật ký thực thi, kết quả từng control và các lỗi phát sinh.
 Luồng hoạt động: Đến giờ → EventBridge gọi Lambda → Lambda kiểm tra RDS/CloudTrail → Tổng hợp kết quả → SNS gửi thông báo.
+
+
+Ví dụ khi ta audit hai tiêu chí
+CIS Control	Tiêu chí kiểm tra	Kết quả demo
+3.2.1	RDS đã bật mã hóa dữ liệu lưu trữ (Encryption at Rest)	✅ PASS
+3.2.2	RDS đã bật tự động nâng cấp phiên bản nhỏ (Auto Minor Version Upgrade)	✅ PASS
+4.5	CloudTrail đã sử dụng KMS Customer Managed Key để mã hóa log	❌ FAIL
+<img width="1417" height="682" alt="Screenshot 2026-12-13 155049" src="https://github.com/user-attachments/assets/66aff30f-b868-4ec0-a523-e7ac6d1c1bf9" />
+<img width="703" height="546" alt="Screenshot 2026-12-13 154842" src="https://github.com/user-attachments/assets/9ccb0468-1528-4d9f-ae4a-5f0a460e4285" />
